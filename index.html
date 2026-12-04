@@ -42,6 +42,10 @@
     line-height: 1.6;
   }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  .hero-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .hero-text { flex: 1 1 280px; }
+  .photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
+  @media (max-width: 480px) { .photo { width: 128px; height: 128px; } }
   header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
   h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 8px; letter-spacing: -0.02em; }
   .title { font-size: 1.15rem; color: var(--accent); margin: 0 0 16px; font-weight: 600; }
@@ -79,12 +83,17 @@
 <div class="wrap">
 
   <header class="hero">
+    <div class="hero-inner">
+    <img class="photo" src="photo.jpg" alt="Portrait of Mohammad Naghibi" width="160" height="160">
+    <div class="hero-text">
     <h1>Mohammad Naghibi</h1>
     <p class="title">Senior Software Engineer · Platform &amp; Data Infrastructure</p>
     <p class="meta">Neyshabur, Iran · Open to remote and relocation</p>
     <div class="links">
       <a href="mailto:mohammadnaghibi94@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/mohammad-naghibi-a7404a149" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    </div>
     </div>
   </header>
 
