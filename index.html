@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohammad Naghibi — Senior Software Engineer</title>
-<meta name="description" content="Mohammad Naghibi, Senior Software Engineer specializing in platform and data infrastructure.">
+<title>Mohammad Naghibi — Platform Engineer</title>
+<meta name="description" content="Mohammad Naghibi, Platform Engineer focused on infrastructure, reliability, and data.">
 <style>
   :root {
     --bg: #ffffff;
@@ -87,7 +87,7 @@
     <img class="photo" src="photo.jpg" alt="Portrait of Mohammad Naghibi" width="160" height="160">
     <div class="hero-text">
     <h1>Mohammad Naghibi</h1>
-    <p class="title">Senior Software Engineer · Platform &amp; Data Infrastructure</p>
+    <p class="title">Platform Engineer · Infrastructure, Reliability &amp; Data</p>
     <p class="meta">Neyshabur, Iran · Open to remote and relocation</p>
     <div class="links">
       <a href="mailto:mohammadnaghibi94@gmail.com">Email</a>
@@ -100,7 +100,7 @@
   <section id="about">
     <h2>About</h2>
     <p>Software engineer with 9+ years across backend development, data engineering, and production infrastructure.</p>
-    <p>I am currently responsible for the production infrastructure of a multi-tenant, real-time learning platform, covering on-premise delivery, licensing, observability, and security.</p>
+    <p>I am currently responsible for the production infrastructure of a multi-tenant, real-time learning platform, covering on-premise delivery, licensing, observability, security, and cloud cost.</p>
     <p>Previously, I built data platforms from scratch at two companies, including pipelines, Kimball data warehouses, CDC, and BI in Superset and Metabase.</p>
   </section>
 
@@ -128,11 +128,12 @@
       </div>
       <p class="desc">Multi-tenant live-learning platform with real-time video (LiveKit), offered as cloud and on-premise.</p>
       <ul>
-        <li>Shipped the on-premise edition, including the installer, one-time license activation with signed time-limited leases, and an online tool that migrates schools between installs. Delivered the first customer install on a 4-server cluster.</li>
-        <li>Built observability across services, PostgreSQL, Redis, and RabbitMQ (Prometheus, Grafana, Alertmanager, Loki, Sentry). Cut SMS alert noise by 87% and added detection for silently lost metrics.</li>
-        <li>Reduced the attack surface by moving internal tools behind a WireGuard VPN with access-as-code, automating TLS certificate renewal, and moving OS updates outside class hours.</li>
-        <li>Removed database and real-time bottlenecks through indexing, query consolidation, and horizontal scaling. Built a capacity sampler to size servers per school.</li>
-        <li>Wrote the incident-response handbook, checked against the live servers.</li>
+        <li>Extended the on-premise installer, proposed and built one-time license activation with signed time-limited leases, and designed the online migration of schools between installs (copy, then resync changes). Provisioned and hardened the first customer install on four servers.</li>
+        <li>Extended observability across services, PostgreSQL, Redis, and RabbitMQ (Prometheus, VictoriaMetrics, Grafana, Loki) and stood up self-hosted Sentry. Designed the alerting policy (SMS only for critical alerts that are still firing), cutting SMS noise by 87%, and added detection for silently lost metrics.</li>
+        <li>Reduced the attack surface. Chose and rolled out a WireGuard VPN (NetBird) with access-as-code for all internal tools, proposed and automated TLS certificate renewal, and moved OS updates outside class hours after a morning outage.</li>
+        <li>Owned ArvanCloud spend. Modeled cloud vs. dedicated servers vs. off-peak shutdown (up to 70% savings), presented the recommendation to management, and built a watchdog that powers servers back on after a wallet recharge.</li>
+        <li>Load-tested on staging with a dedicated load generator (target 2,000 concurrent users). Added an analytics index that cut rows read from 15.2M to 0.85M, ran the workspace service as several copies, and built a capacity sampler to size servers per school.</li>
+        <li>Initiated and wrote the incident-response handbook, checked against the live servers. Trained teammates on the tools I built and coordinated changes with other teams.</li>
       </ul>
     </article>
 
