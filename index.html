@@ -12,6 +12,7 @@
     --text: #1f2328;
     --muted: #59636e;
     --accent: #0a66c2;
+    --on-accent: #ffffff;
     --border: #d8dee4;
   }
   @media (prefers-color-scheme: dark) {
@@ -21,6 +22,7 @@
       --text: #e6edf3;
       --muted: #9198a1;
       --accent: #58a6ff;
+      --on-accent: #0d1117;
       --border: #30363d;
     }
   }
@@ -30,10 +32,10 @@
     --text: #e6edf3;
     --muted: #9198a1;
     --accent: #58a6ff;
+    --on-accent: #0d1117;
     --border: #30363d;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
@@ -42,15 +44,14 @@
     line-height: 1.6;
   }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
   .hero-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
   .hero-text { flex: 1 1 280px; }
   .photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
   @media (max-width: 480px) { .photo { width: 128px; height: 128px; } }
-  header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
   h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 8px; letter-spacing: -0.02em; }
-  .title { font-size: 1.15rem; color: var(--accent); margin: 0 0 16px; font-weight: 600; }
+  .title { font-size: 1.15rem; color: var(--accent); margin: 0 0 12px; font-weight: 600; }
   .meta { color: var(--muted); font-size: 0.95rem; margin: 0; }
-  .meta a { color: var(--muted); }
   .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
   .links a {
     text-decoration: none; color: var(--accent);
@@ -58,24 +59,25 @@
     padding: 6px 14px; font-size: 0.9rem;
   }
   .links a:hover { background: var(--surface); }
+  .links a.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+  .links a.primary:hover { opacity: 0.9; }
   section { padding: 40px 0; border-bottom: 1px solid var(--border); }
-  section:last-of-type { border-bottom: none; }
   h2 { font-size: 1.3rem; margin: 0 0 20px; letter-spacing: -0.01em; }
   p { margin: 0 0 12px; }
-  .skills { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 640px) { .skills { grid-template-columns: 1fr 1fr; } }
-  .skill { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-  .skill h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--accent); }
-  .skill p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-  .job { margin-bottom: 28px; }
-  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
-  .job-head h3 { margin: 0; font-size: 1.05rem; }
-  .company { color: var(--muted); }
-  .date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-  .job .desc { color: var(--muted); margin: 6px 0 10px; font-size: 0.95rem; }
-  ul { margin: 0; padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  .edu-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .card .num { color: var(--accent); font-weight: 700; }
+  .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tags li { border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 0.88rem; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .timeline li:last-child { border-bottom: none; }
+  .timeline .when { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  .cta { text-align: center; }
+  .cta .links { justify-content: center; }
   footer { padding: 32px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
 </style>
 </head>
@@ -84,145 +86,76 @@
 
   <header class="hero">
     <div class="hero-inner">
-    <img class="photo" src="photo.jpg" alt="Portrait of Mohammad Naghibi" width="160" height="160">
-    <div class="hero-text">
-    <h1>Mohammad Naghibi</h1>
-    <p class="title">Platform Engineer · Infrastructure, Reliability &amp; Data</p>
-    <p class="meta">Neyshabur, Iran · Open to remote and relocation</p>
-    <div class="links">
-      <a href="mailto:mohammadnaghibi94@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/mohammad-naghibi-a7404a149" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    </div>
+      <img class="photo" src="photo.jpg" alt="Portrait of Mohammad Naghibi" width="160" height="160">
+      <div class="hero-text">
+        <h1>Mohammad Naghibi</h1>
+        <p class="title">Platform Engineer · Infrastructure, Reliability &amp; Data</p>
+        <p class="meta">Neyshabur, Iran · Open to remote and relocation</p>
+        <div class="links">
+          <a class="primary" href="Mohammad_Naghibi_CV.pdf" download>Download CV (PDF)</a>
+          <a href="https://www.linkedin.com/in/mohammad-naghibi-a7404a149" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/mohammadnaghibi" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:mohammadnaghibi94@gmail.com">Email</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <section id="about">
     <h2>About</h2>
-    <p>Software engineer with 9+ years across backend development, data engineering, and production infrastructure.</p>
-    <p>I am currently responsible for the production infrastructure of a multi-tenant, real-time learning platform, covering on-premise delivery, licensing, observability, security, and cloud cost.</p>
-    <p>Previously, I built data platforms from scratch at two companies, including pipelines, Kimball data warehouses, CDC, and BI in Superset and Metabase.</p>
+    <p>I keep production systems running, secure, and affordable. Over 9+ years I have moved from backend development to data engineering to platform infrastructure.</p>
+    <p>Today I look after the infrastructure of a multi-tenant, real-time learning platform, from on-premise delivery and licensing to observability, security, and cloud cost. Before that, I built data platforms from scratch at two companies.</p>
+  </section>
+
+  <section id="highlights">
+    <h2>Selected Work</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Alerting that people trust</h3>
+        <p>Redesigned the alerting policy so only critical, still-firing alerts send SMS. <span class="num">−87%</span> SMS noise.</p>
+      </div>
+      <div class="card">
+        <h3>Cloud cost</h3>
+        <p>Modeled cloud vs. dedicated vs. off-peak shutdown and presented it to management. Up to <span class="num">70%</span> savings.</p>
+      </div>
+      <div class="card">
+        <h3>On-premise licensing</h3>
+        <p>Proposed and built one-time license activation with signed, time-limited leases for the on-premise edition.</p>
+      </div>
+      <div class="card">
+        <h3>Data platforms from zero</h3>
+        <p>Built Kimball data warehouses, CDC, and BI in Superset and Metabase at two companies.</p>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
-    <h2>Core Skills</h2>
-    <div class="skills">
-      <div class="skill"><h3>Languages</h3><p>Python, TypeScript / Node.js, SQL, Bash, C#, PHP</p></div>
-      <div class="skill"><h3>Infrastructure</h3><p>Docker, Docker Compose, Linux, systemd, Nginx, GitLab (self-hosted), ArvanCloud</p></div>
-      <div class="skill"><h3>Observability</h3><p>Prometheus, Grafana, Alertmanager, Loki, VictoriaMetrics, Sentry, ELK</p></div>
-      <div class="skill"><h3>Networking &amp; Security</h3><p>WireGuard VPN (NetBird), TLS / ACME, DNS, SSH hardening</p></div>
-      <div class="skill"><h3>Databases &amp; Messaging</h3><p>PostgreSQL, SQL Server (Always On), MySQL, MongoDB, Redis, RabbitMQ</p></div>
-      <div class="skill"><h3>Data Engineering</h3><p>ETL / ELT, Kimball modeling, CDC, dbt, Dagster, DuckDB, Airflow (basic), Pandas</p></div>
-      <div class="skill"><h3>Analytics &amp; BI</h3><p>Apache Superset, Metabase, KPI design</p></div>
-      <div class="skill"><h3>Currently Learning</h3><p>Kubernetes, Kafka, Spark, ClickHouse, RAG / LLM systems</p></div>
-    </div>
+    <h2>Toolbox</h2>
+    <ul class="tags">
+      <li>Python</li><li>TypeScript</li><li>SQL</li><li>Linux</li><li>Docker</li><li>Nginx</li>
+      <li>Prometheus</li><li>Grafana</li><li>Loki</li><li>Sentry</li><li>WireGuard / NetBird</li>
+      <li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>dbt</li><li>Dagster</li><li>DuckDB</li>
+      <li>Superset</li><li>Metabase</li>
+    </ul>
   </section>
 
   <section id="experience">
-    <h2>Experience</h2>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Senior Software Engineer <span class="company">· Fractal (Remote)</span></h3>
-        <span class="date">Sept 2026 – Present</span>
-      </div>
-      <p class="desc">Multi-tenant live-learning platform with real-time video (LiveKit), offered as cloud and on-premise.</p>
-      <ul>
-        <li>Extended the on-premise installer, proposed and built one-time license activation with signed time-limited leases, and designed the online migration of schools between installs (copy, then resync changes). Provisioned and hardened the first customer install on four servers.</li>
-        <li>Extended observability across services, PostgreSQL, Redis, and RabbitMQ (Prometheus, VictoriaMetrics, Grafana, Loki) and stood up self-hosted Sentry. Designed the alerting policy (SMS only for critical alerts that are still firing), cutting SMS noise by 87%, and added detection for silently lost metrics.</li>
-        <li>Reduced the attack surface. Chose and rolled out a WireGuard VPN (NetBird) with access-as-code for all internal tools, proposed and automated TLS certificate renewal, and moved OS updates outside class hours after a morning outage.</li>
-        <li>Owned ArvanCloud spend. Modeled cloud vs. dedicated servers vs. off-peak shutdown (up to 70% savings), presented the recommendation to management, and built a watchdog that powers servers back on after a wallet recharge.</li>
-        <li>Load-tested on staging with a dedicated load generator (target 2,000 concurrent users). Added an analytics index that cut rows read from 15.2M to 0.85M, ran the workspace service as several copies, and built a capacity sampler to size servers per school.</li>
-        <li>Initiated and wrote the incident-response handbook, checked against the live servers. Trained teammates on the tools I built and coordinated changes with other teams.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Data Engineer <span class="company">· Skyroom (Tehran, Iran)</span></h3>
-        <span class="date">May 2026 – Sept 2026</span>
-      </div>
-      <ul>
-        <li>Built a watchdog for the PostgreSQL replication chain that alerts when an upstream node drops and automatically re-establishes replication, keeping product data current for analytics.</li>
-        <li>Delivered marketing traffic reporting before Google Analytics was in place by converting raw Nginx logs to Parquet and analyzing them with DuckDB.</li>
-        <li>Upgraded the company’s dbt project, Dagster, and Metabase, and delivered recurring reports for business teams.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Data Engineer <span class="company">· Fractal (Remote)</span></h3>
-        <span class="date">Apr 2024 – Apr 2026</span>
-      </div>
-      <ul>
-        <li>Architected end-to-end data pipelines for a pharmaceutical marketing analytics platform serving multiple clients, from ingestion to reporting.</li>
-        <li>Designed a Kimball-based data warehouse and ETL workflows that turn raw SQL Server data into analytics-ready datasets.</li>
-        <li>Launched an Apache Superset BI platform and defined KPIs for campaign performance, customer engagement, and ROI.</li>
-        <li>Turned business questions into data models, queries, and dashboards, and ran exploratory analysis to surface trends and anomalies for stakeholders.</li>
-        <li>Optimized queries over multi-million-row datasets to speed up processing.</li>
-        <li>Configured SQL Server Always On high availability.</li>
-        <li>Built a RAG-based chatbot prototype as part of AI R&amp;D.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Data Engineer <span class="company">· Skyroom (Tehran, Iran)</span></h3>
-        <span class="date">May 2023 – Apr 2024</span>
-      </div>
-      <ul>
-        <li>Built the company’s first data platform and analytics infrastructure from the ground up.</li>
-        <li>Developed multi-stage ETL pipelines on a PostgreSQL replica, integrating sources such as chat logs, calls, and user-interaction systems.</li>
-        <li>Modeled a Kimball data warehouse and introduced CDC to keep the history of status changes.</li>
-        <li>Delivered near-real-time reporting (15-minute latency) for operational dashboards.</li>
-        <li>Built Metabase dashboards for sales KPIs, customer segments, and retention, used across business units.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Backend Developer <span class="company">· Clover Studio, Vida System, AGSG, Khodrokaran (Iran)</span></h3>
-        <span class="date">Apr 2017 – June 2023</span>
-      </div>
-      <ul>
-        <li>Built backends and REST APIs in Laravel (PHP) and .NET Core (C#) for web, mobile apps, and third-party integrations, and set up staging and deployment workflows.</li>
-        <li><strong>Clover Studio:</strong> built an e-commerce site and its admin panel, with a Laravel backend and a vanilla JavaScript frontend.</li>
-        <li><strong>Vida System:</strong> built an online booking platform for salons, pools, and sports clubs, with user and admin panels and APIs for the mobile app.</li>
-        <li><strong>Khodrokaran (contract):</strong> built a .NET Core product search panel integrated with the Rahkaran ERP, showing live stock and prices.</li>
-        <li><strong>AGSG and freelance:</strong> company websites and online stores, a family location-tracking API, a family savings-fund platform, and a flight-ticket web service aggregating several providers.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <h3>Lecturer (Part-time) <span class="company">· Islamic Azad University, Neyshabur</span></h3>
-        <span class="date">Jan 2022 – Present</span>
-      </div>
-      <ul>
-        <li>Teach 10 undergraduate courses, including Compiler Design, Discrete Mathematics, Logic Circuits, Advanced Programming, and the Database, Operating Systems, and Software Engineering labs.</li>
-        <li>Mentor students in system design and practical software engineering.</li>
-      </ul>
-    </article>
+    <h2>Experience at a Glance</h2>
+    <ul class="timeline">
+      <li><span><strong>Senior Software Engineer</strong> · Fractal</span><span class="when">2026 – present</span></li>
+      <li><span><strong>Data Engineer</strong> · Skyroom</span><span class="when">2026</span></li>
+      <li><span><strong>Data Engineer</strong> · Fractal</span><span class="when">2024 – 2026</span></li>
+      <li><span><strong>Data Engineer</strong> · Skyroom</span><span class="when">2023 – 2024</span></li>
+      <li><span><strong>Backend Developer</strong> · several companies</span><span class="when">2017 – 2023</span></li>
+      <li><span><strong>Part-time Lecturer</strong> · Islamic Azad University</span><span class="when">2022 – present</span></li>
+    </ul>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="edu-item">
-      <span><strong>PhD (in progress), Computer Engineering</strong> · Islamic Azad University</span>
-      <span class="date">Sept 2025 – Present</span>
-    </div>
-    <div class="edu-item">
-      <span><strong>Master’s, Computer Software Engineering</strong> · Islamic Azad University</span>
-      <span class="date">2016 – 2019</span>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Open to remote roles and relocation. Feel free to get in touch.</p>
+  <section class="cta">
+    <h2>Full details are in my CV</h2>
     <div class="links">
-      <a href="mailto:mohammadnaghibi94@gmail.com">mohammadnaghibi94@gmail.com</a>
-      <a href="https://www.linkedin.com/in/mohammad-naghibi-a7404a149" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="primary" href="Mohammad_Naghibi_CV.pdf" download>Download CV (PDF)</a>
+      <a href="mailto:mohammadnaghibi94@gmail.com">Get in touch</a>
     </div>
   </section>
 
